@@ -16,7 +16,11 @@ import {
   Menu,
   X,
   ExternalLink,
-  Download
+  Download,
+  Award,
+  CheckCircle,
+  BookOpen,
+  PhoneOutgoingIcon,
 } from "lucide-react";
 
 const Portfolio = () => {
@@ -69,6 +73,51 @@ const Portfolio = () => {
     }
   };
 
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // WhatsApp number (remove spaces and special characters)
+    const whatsappNumber = "237671026344";
+
+    // Create the message
+    const message = `Hello! 👋
+
+*Name:* ${formData.name}
+*Email:* ${formData.email}
+
+*Message:*
+${formData.message}`;
+
+    // Encode the message for URL
+    const encodedMessage = encodeURIComponent(message);
+
+    // Create WhatsApp URL
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+    // Open WhatsApp in a new tab
+    window.open(whatsappURL, "_blank");
+
+    // Optional: Reset form after submission
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+  };
+
   const skills = {
     administrative: [
       { name: "Email Management", icon: Mail },
@@ -88,31 +137,31 @@ const Portfolio = () => {
     ],
   };
 
-const experiences = [
-  {
-    company: "Zilotech",
-    role: "Administrative Assistant",
-    period: "2024 - 2025",
-    responsibilities: [
-      "Website content optimization",
-      "On-page SEO improvements",
-      "Metadata management",
-      "SEO reporting",
-      "Administrative support",
-    ],
-  },
-  {
-    company: "Afa-Virtuals",
-    role: "Operations Specialist",
-    period: "2024 - Present",
-    responsibilities: [
-      "Client communication",
-      "Email and calendar management",
-      "Document handling",
-      "Task coordination",
-    ],
-  },
-];
+  const experiences = [
+    {
+      company: "Zilotech",
+      role: "Administrative Assistant",
+      period: "2024 - 2025",
+      responsibilities: [
+        "Website content optimization",
+        "On-page SEO improvements",
+        "Metadata management",
+        "SEO reporting",
+        "Administrative support",
+      ],
+    },
+    {
+      company: "Afa-Virtuals",
+      role: "Operations Specialist",
+      period: "2024 - Present",
+      responsibilities: [
+        "Client communication",
+        "Email and calendar management",
+        "Document handling",
+        "Task coordination",
+      ],
+    },
+  ];
 
   const services = [
     {
@@ -153,18 +202,18 @@ const experiences = [
     },
   ];
 
-  const testimonials = [
-    {
-      text: "Binyu is extremely organized and dependable. Her administrative and SEO support helped streamline our operations.",
-      author: "Sarah Mitchell",
-      position: "Operations Manager, TechFlow",
-    },
-    {
-      text: "Her attention to detail and understanding of SEO made a big difference in our online visibility.",
-      author: "David Chen",
-      position: "Marketing Director, GrowthLab",
-    },
-  ];
+const testimonials = [
+  {
+    text: "Binyu has been instrumental in transforming our operational efficiency. Her ability to manage multiple tasks simultaneously while maintaining exceptional attention to detail is remarkable. She handles client communications, coordinates our team's schedules, and ensures nothing falls through the cracks. Since she took charge of operations, we've seen a 40% improvement in our response times and overall workflow.",
+    author: "Shema Christian",
+    position: "CEO - Afa-Virtuals",
+  },
+  {
+    text: "Working with Binyu was a game-changer for Zilotech. She didn't just manage administrative tasks—she optimized them. Her SEO knowledge helped improve our website's visibility, and her meticulous approach to organizing our files and documentation saved us countless hours. She's proactive, reliable, and always goes the extra mile to ensure everything runs smoothly.",
+    author: "Nuydine Bill",
+    position: "CEO - Zilotech",
+  },
+];
 
   const caseStudies = [
     {
@@ -328,216 +377,362 @@ const experiences = [
         )}
       </nav>
 
-
-{/* Hero Section */}
-<section id="home" className="min-h-screen flex items-center justify-center relative px-6 pt-20">
-  <div className="max-w-7xl mx-auto w-full relative z-10">
-    <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-      {/* Left Content */}
-      <div className="text-center lg:text-left">
-        <div
-          className="mb-4 lg:mb-6 animate-fadeInUp opacity-0"
-          style={{ animationDelay: "0.2s", animationFillMode: "forwards" }}
-        >
-          <span className="inline-block px-4 py-2 bg-[#38BDF8]/10 border border-[#38BDF8]/30 rounded-full text-[#38BDF8] text-xs sm:text-sm font-medium">
-            Virtual Assistant & SEO Specialist
-          </span>
-        </div>
-
-        <h1
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 lg:mb-6 leading-tight animate-fadeInUp opacity-0"
-          style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}
-        >
-          <span className="bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#F8FAFC] bg-clip-text text-transparent animate-gradient">
-            Helping Businesses 
-          </span>
-          
-          <span className="bg-gradient-to-r from-[#38BDF8] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent animate-gradient">
-            {' '} Stay Organized 
-          </span>
-          
-          <span className="bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#F8FAFC] bg-clip-text text-transparent animate-gradient">
-            {' '}and Visible Online
-          </span>
-        </h1>
-
-        <p
-          className="text-base sm:text-lg lg:text-xl text-[#CBD5E1] mb-8 lg:mb-12 leading-relaxed max-w-xl mx-auto lg:mx-0 animate-fadeInUp opacity-0"
-          style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}
-        >
-          Combining administrative excellence with SEO expertise to streamline
-          your operations and boost your online presence
-        </p>
-
-        <div
-          className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fadeInUp opacity-0"
-          style={{ animationDelay: "0.8s", animationFillMode: "forwards" }}
-        >
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="group relative px-6 lg:px-8 py-3 lg:py-4 rounded-full font-semibold overflow-hidden transition-all duration-300 hover:scale-105 text-sm lg:text-base"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <span className="relative z-10 flex items-center justify-center gap-2 text-white">
-              Hire Me
-              <ArrowRight
-                className="group-hover:translate-x-1 transition-transform duration-300"
-                size={18}
-              />
-            </span>
-          </button>
-          
-          <button
-            onClick={() => scrollToSection("services")}
-            className="group relative px-6 lg:px-8 py-3 lg:py-4 rounded-full font-semibold border-2 border-[#38BDF8] bg-transparent hover:bg-[#38BDF8]/10 transition-all duration-300 hover:scale-105 overflow-hidden text-sm lg:text-base"
-          >
-            <span className="relative z-10 text-[#38BDF8] group-hover:text-white transition-colors duration-300">
-              View Services
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </button>
-        </div>
-      </div>
-
-      {/* Right Content - Image with Irregular Shape */}
-      <div
-        className="relative mt-12 lg:mt-0 max-w-md lg:max-w-none mx-auto animate-fadeInUp opacity-0"
-        style={{ animationDelay: "0.5s", animationFillMode: "forwards" }}
+      {/* Hero Section */}
+      <section
+        id="home"
+        className="min-h-screen flex items-center justify-center relative px-6 pt-20"
       >
-        {/* Animated Background Blob */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8]/20 to-[#8B5CF6]/20 rounded-[60%_40%_30%_70%/60%_30%_70%_40%] blur-3xl animate-blob" />
-        
-        {/* Image Container with Irregular Shape */}
-        <div className="relative">
-          <div className="relative overflow-hidden rounded-[60%_40%_30%_70%/60%_30%_70%_40%] border-2 lg:border-4 border-[#38BDF8]/30 shadow-2xl shadow-[#38BDF8]/20">
-            <img
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=600&fit=crop"
-              alt="Professional workspace"
-              className="w-full h-full object-cover aspect-square"
-            />
-            {/* Overlay Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#38BDF8]/20 to-[#8B5CF6]/20 mix-blend-overlay" />
-          </div>
+        <div className="max-w-7xl mx-auto w-full relative z-10">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left Content */}
+            <div className="text-center lg:text-left">
+              <div
+                className="mb-4 lg:mb-6 animate-fadeInUp opacity-0"
+                style={{
+                  animationDelay: "0.2s",
+                  animationFillMode: "forwards",
+                }}
+              >
+                <span className="inline-block px-4 py-2 bg-[#38BDF8]/10 border border-[#38BDF8]/30 rounded-full text-[#38BDF8] text-xs sm:text-sm font-medium">
+                  Virtual Assistant & SEO Specialist
+                </span>
+              </div>
 
-          {/* Floating Elements */}
-          <div className="absolute -top-3 lg:-top-4 -right-3 lg:-right-4 w-16 lg:w-24 h-16 lg:h-24 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] rounded-full blur-xl opacity-60 animate-pulse" />
-          <div className="absolute -bottom-3 lg:-bottom-4 -left-3 lg:-left-4 w-20 lg:w-32 h-20 lg:h-32 bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] rounded-full blur-xl opacity-60 animate-pulse" style={{ animationDelay: "1s" }} />
-        </div>
-      </div>
-    </div>
-  </div>
+              <h1
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 lg:mb-6 leading-tight animate-fadeInUp opacity-0"
+                style={{
+                  animationDelay: "0.4s",
+                  animationFillMode: "forwards",
+                }}
+              >
+                <span className="bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#F8FAFC] bg-clip-text text-transparent animate-gradient">
+                  Helping Businesses
+                </span>
 
-  {/* Scroll indicator */}
-  <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-    <div className="w-6 h-10 border-2 border-[#38BDF8]/50 rounded-full flex items-start justify-center p-2">
-      <div className="w-1.5 h-3 bg-[#38BDF8] rounded-full animate-scroll" />
-    </div>
-  </div>
-</section>
+                <span className="bg-gradient-to-r from-[#38BDF8] via-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent animate-gradient">
+                  {" "}
+                  Stay Organized
+                </span>
 
+                <span className="bg-gradient-to-r from-[#F8FAFC] via-[#CBD5E1] to-[#F8FAFC] bg-clip-text text-transparent animate-gradient">
+                  {" "}
+                  and Visible Online
+                </span>
+              </h1>
 
+              <p
+                className="text-base sm:text-lg lg:text-xl text-[#CBD5E1] mb-8 lg:mb-12 leading-relaxed max-w-xl mx-auto lg:mx-0 animate-fadeInUp opacity-0"
+                style={{
+                  animationDelay: "0.6s",
+                  animationFillMode: "forwards",
+                }}
+              >
+                Combining administrative excellence with SEO expertise to
+                streamline your operations and boost your online presence
+              </p>
 
-{/* About Section */}
-<section id="about" className="py-24 px-6 relative">
-  <div className="max-w-6xl mx-auto relative z-10">
-    <div className="mb-16 text-center">
-      <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] bg-clip-text text-transparent">
-        About Me
-      </h2>
-      <div className="w-24 h-1 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] mx-auto rounded-full" />
-    </div>
+              <div
+                className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fadeInUp opacity-0"
+                style={{
+                  animationDelay: "0.8s",
+                  animationFillMode: "forwards",
+                }}
+              >
+                <button
+                  onClick={() => scrollToSection("contact")}
+                  className="group relative px-6 lg:px-8 py-3 lg:py-4 rounded-full font-semibold overflow-hidden transition-all duration-300 hover:scale-105 text-sm lg:text-base"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6]" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <span className="relative z-10 flex items-center justify-center gap-2 text-white">
+                    Hire Me
+                    <ArrowRight
+                      className="group-hover:translate-x-1 transition-transform duration-300"
+                      size={18}
+                    />
+                  </span>
+                </button>
 
-    <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-      {/* Left - About Content */}
-      <div className="bg-[#0F172A]/50 backdrop-blur-sm border border-[#38BDF8]/10 rounded-2xl p-8 md:p-10 hover:border-[#38BDF8]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#38BDF8]/10 group">
-        <div className="space-y-5 text-[#CBD5E1] leading-relaxed">
-          <p className="text-lg group-hover:text-[#F8FAFC] transition-colors duration-300">
-            Hello! I'm <span className="text-[#38BDF8] font-semibold">Binyu Gillian Renyu</span>, an Administrative Virtual Assistant passionate about helping businesses thrive through exceptional organization and strategic SEO support.
-          </p>
-
-          <p className="group-hover:text-[#F8FAFC] transition-colors duration-300">
-            With years of experience blending administrative excellence and digital optimization, I bring a unique skill set that modern businesses need. From streamlining operations to boosting online visibility, I help you focus on what matters most.
-          </p>
-
-          <p className="group-hover:text-[#F8FAFC] transition-colors duration-300">
-            What sets me apart? A commitment to understanding your unique needs and delivering solutions that create real impact. I become a trusted extension of your team, handling the details while you grow your business.
-          </p>
-        </div>
-
-        {/* Download Resume Button */}
-        <div className="mt-8">
-          <a
-            href="/path-to-your-resume.pdf"
-            download
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#38BDF8]/10 border-2 border-[#38BDF8] rounded-full text-[#38BDF8] font-semibold hover:bg-[#38BDF8] hover:text-white transition-all duration-300 group/btn"
-          >
-            <Download size={20} className="group-hover/btn:animate-bounce" />
-            Download Resume
-          </a>
-        </div>
-      </div>
-
-      {/* Right - CTA Card */}
-      <div className="space-y-6">
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="bg-gradient-to-br from-[#38BDF8]/10 to-[#8B5CF6]/10 border border-[#38BDF8]/30 rounded-2xl p-6 text-center hover:scale-105 transition-transform duration-300">
-            <div className="text-4xl font-bold bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] bg-clip-text text-transparent mb-2">
-              5+
+                <button
+                  onClick={() => scrollToSection("services")}
+                  className="group relative px-6 lg:px-8 py-3 lg:py-4 rounded-full font-semibold border-2 border-[#38BDF8] bg-transparent hover:bg-[#38BDF8]/10 transition-all duration-300 hover:scale-105 overflow-hidden text-sm lg:text-base"
+                >
+                  <span className="relative z-10 text-[#38BDF8] group-hover:text-white transition-colors duration-300">
+                    View Services
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </button>
+              </div>
             </div>
-            <div className="text-[#CBD5E1] text-sm">Years Experience</div>
-          </div>
 
-          <div className="bg-gradient-to-br from-[#8B5CF6]/10 to-[#22D3EE]/10 border border-[#8B5CF6]/30 rounded-2xl p-6 text-center hover:scale-105 transition-transform duration-300">
-            <div className="text-4xl font-bold bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent mb-2">
-              50+
-            </div>
-            <div className="text-[#CBD5E1] text-sm">Happy Clients</div>
-          </div>
+            {/* Right Content - Image with Irregular Shape */}
+            <div
+              className="relative mt-12 lg:mt-0 max-w-md lg:max-w-none mx-auto animate-fadeInUp opacity-0"
+              style={{ animationDelay: "0.5s", animationFillMode: "forwards" }}
+            >
+              {/* Animated Background Blob */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8]/20 to-[#8B5CF6]/20 rounded-[60%_40%_30%_70%/60%_30%_70%_40%] blur-3xl animate-blob" />
 
-          <div className="bg-gradient-to-br from-[#22D3EE]/10 to-[#38BDF8]/10 border border-[#22D3EE]/30 rounded-2xl p-6 text-center hover:scale-105 transition-transform duration-300">
-            <div className="text-4xl font-bold bg-gradient-to-r from-[#22D3EE] to-[#38BDF8] bg-clip-text text-transparent mb-2">
-              100%
-            </div>
-            <div className="text-[#CBD5E1] text-sm">Client Satisfaction</div>
-          </div>
+              {/* Image Container with Irregular Shape */}
+              <div className="relative">
+                <div className="relative overflow-hidden rounded-[60%_40%_30%_70%/60%_30%_70%_40%] border-2 lg:border-4 border-[#38BDF8]/30 shadow-2xl shadow-[#38BDF8]/20">
+                  <img
+                    src="/assets/bg.jpg"
+                    alt="Professional workspace"
+                    className="w-full h-full object-cover aspect-square"
+                  />
+                  {/* Overlay Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#38BDF8]/20 to-[#8B5CF6]/20 mix-blend-overlay" />
+                </div>
 
-          <div className="bg-gradient-to-br from-[#38BDF8]/10 to-[#8B5CF6]/10 border border-[#38BDF8]/30 rounded-2xl p-6 text-center hover:scale-105 transition-transform duration-300">
-            <div className="text-4xl font-bold bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] bg-clip-text text-transparent mb-2">
-              24/7
+                {/* Floating Elements */}
+                <div className="absolute -top-3 lg:-top-4 -right-3 lg:-right-4 w-16 lg:w-24 h-16 lg:h-24 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] rounded-full blur-xl opacity-60 animate-pulse" />
+                <div
+                  className="absolute -bottom-3 lg:-bottom-4 -left-3 lg:-left-4 w-20 lg:w-32 h-20 lg:h-32 bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] rounded-full blur-xl opacity-60 animate-pulse"
+                  style={{ animationDelay: "1s" }}
+                />
+              </div>
             </div>
-            <div className="text-[#CBD5E1] text-sm">Support Available</div>
           </div>
         </div>
 
-        {/* CTA Card */}
-        <div className="bg-gradient-to-br from-[#38BDF8]/20 to-[#8B5CF6]/20 border border-[#38BDF8]/30 rounded-2xl p-8 text-center backdrop-blur-sm">
-          <h3 className="text-2xl font-bold text-[#F8FAFC] mb-3">
-            Ready to Get Started?
-          </h3>
-          <p className="text-[#CBD5E1] mb-6">
-            Let's discuss how I can help streamline your business and boost your online presence.
-          </p>
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="group relative px-8 py-4 rounded-full font-semibold overflow-hidden transition-all duration-300 hover:scale-105 w-full sm:w-auto"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <span className="relative z-10 flex items-center justify-center gap-2 text-white">
-              Let's Work Together
-              <ArrowRight
-                className="group-hover:translate-x-1 transition-transform duration-300"
-                size={20}
-              />
-            </span>
-          </button>
+        {/* Scroll indicator */}
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-[#38BDF8]/50 rounded-full flex items-start justify-center p-2">
+            <div className="w-1.5 h-3 bg-[#38BDF8] rounded-full animate-scroll" />
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 px-6 relative">
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="mb-16 text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] bg-clip-text text-transparent">
+              About Me
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] mx-auto rounded-full" />
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left - About Content */}
+            <div className="bg-[#0F172A]/50 backdrop-blur-sm border border-[#38BDF8]/10 rounded-2xl p-8 md:p-10 hover:border-[#38BDF8]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#38BDF8]/10 group">
+              <div className="space-y-5 text-[#CBD5E1] leading-relaxed">
+                <p className="text-lg group-hover:text-[#F8FAFC] transition-colors duration-300">
+                  Hello! I'm{" "}
+                  <span className="text-[#38BDF8] font-semibold">
+                    Binyu Gillian Renyu
+                  </span>
+                  , an Administrative Virtual Assistant passionate about helping
+                  businesses thrive through exceptional organization and
+                  strategic SEO support.
+                </p>
+
+                <p className="group-hover:text-[#F8FAFC] transition-colors duration-300">
+                  With years of experience blending administrative excellence
+                  and digital optimization, I bring a unique skill set that
+                  modern businesses need. From streamlining operations to
+                  boosting online visibility, I help you focus on what matters
+                  most.
+                </p>
+
+                <p className="group-hover:text-[#F8FAFC] transition-colors duration-300">
+                  What sets me apart? A commitment to understanding your unique
+                  needs and delivering solutions that create real impact. I
+                  become a trusted extension of your team, handling the details
+                  while you grow your business.
+                </p>
+              </div>
+
+              {/* Download Resume Button */}
+              <div className="mt-8">
+                <a
+                  href="../public/assets/Binyu Gillian Renyu  Resume.pdf"
+                  download
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#38BDF8]/10 border-2 border-[#38BDF8] rounded-full text-[#38BDF8] font-semibold hover:bg-[#38BDF8] hover:text-white transition-all duration-300 group/btn"
+                >
+                  <Download
+                    size={20}
+                    className="group-hover/btn:animate-bounce"
+                  />
+                  Download Resume
+                </a>
+              </div>
+            </div>
+
+            {/* Right - CTA Card */}
+            <div className="space-y-6">
+              {/* Stats Grid */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-gradient-to-br from-[#38BDF8]/10 to-[#8B5CF6]/10 border border-[#38BDF8]/30 rounded-2xl p-6 text-center hover:scale-105 transition-transform duration-300">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] bg-clip-text text-transparent mb-2">
+                    5+
+                  </div>
+                  <div className="text-[#CBD5E1] text-sm">Years Experience</div>
+                </div>
+
+                <div className="bg-gradient-to-br from-[#8B5CF6]/10 to-[#22D3EE]/10 border border-[#8B5CF6]/30 rounded-2xl p-6 text-center hover:scale-105 transition-transform duration-300">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent mb-2">
+                    50+
+                  </div>
+                  <div className="text-[#CBD5E1] text-sm">Happy Clients</div>
+                </div>
+
+                <div className="bg-gradient-to-br from-[#22D3EE]/10 to-[#38BDF8]/10 border border-[#22D3EE]/30 rounded-2xl p-6 text-center hover:scale-105 transition-transform duration-300">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-[#22D3EE] to-[#38BDF8] bg-clip-text text-transparent mb-2">
+                    100%
+                  </div>
+                  <div className="text-[#CBD5E1] text-sm">
+                    Client Satisfaction
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-[#38BDF8]/10 to-[#8B5CF6]/10 border border-[#38BDF8]/30 rounded-2xl p-6 text-center hover:scale-105 transition-transform duration-300">
+                  <div className="text-4xl font-bold bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] bg-clip-text text-transparent mb-2">
+                    24/7
+                  </div>
+                  <div className="text-[#CBD5E1] text-sm">
+                    Support Available
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA Card */}
+              <div className="bg-gradient-to-br from-[#38BDF8]/20 to-[#8B5CF6]/20 border border-[#38BDF8]/30 rounded-2xl p-8 text-center backdrop-blur-sm">
+                <h3 className="text-2xl font-bold text-[#F8FAFC] mb-3">
+                  Ready to Get Started?
+                </h3>
+                <p className="text-[#CBD5E1] mb-6">
+                  Let's discuss how I can help streamline your business and
+                  boost your online presence.
+                </p>
+                <button
+                  onClick={() => scrollToSection("contact")}
+                  className="group relative px-8 py-4 rounded-full font-semibold overflow-hidden transition-all duration-300 hover:scale-105 w-full sm:w-auto"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6]" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <span className="relative z-10 flex items-center justify-center gap-2 text-white">
+                    Let's Work Together
+                    <ArrowRight
+                      className="group-hover:translate-x-1 transition-transform duration-300"
+                      size={20}
+                    />
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="certifications" className="py-24 px-6 relative">
+        <div className="max-w-6xl mx-auto relative z-10">
+          {/* Section Header */}
+          <div className="mb-16 text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] bg-clip-text text-transparent">
+              Certifications
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] mx-auto rounded-full" />
+          </div>
+
+          {/* Certification Card */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left - Certificate Image */}
+            <div className="order-2 lg:order-1">
+              <div className="relative group">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
+                <div className="relative bg-[#0F172A]/50 backdrop-blur-sm border border-[#38BDF8]/20 rounded-2xl p-4 hover:border-[#38BDF8]/40 transition-all duration-500 hover:shadow-2xl hover:shadow-[#38BDF8]/20">
+                  <img
+                    src="/assets/va.png"
+                    alt="ALX Certificate"
+                    className="w-full h-auto rounded-lg"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right - Certificate Description */}
+            <div className="order-1 lg:order-2">
+              <div className="bg-[#0F172A]/50 backdrop-blur-sm border border-[#38BDF8]/10 rounded-2xl p-8 md:p-10 hover:border-[#38BDF8]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#38BDF8]/10 group">
+                <div className="flex items-center gap-3 mb-6">
+                  <Award size={32} className="text-[#38BDF8]" />
+                  <h3 className="text-2xl md:text-3xl font-bold text-[#F8FAFC]">
+                    ALX Virtual Assistant Program
+                  </h3>
+                </div>
+
+                <div className="space-y-4 text-[#CBD5E1] leading-relaxed">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle
+                      size={20}
+                      className="text-[#38BDF8] mt-1 flex-shrink-0"
+                    />
+                    <p className="group-hover:text-[#F8FAFC] transition-colors duration-300">
+                      <span className="font-semibold text-[#38BDF8]">
+                        Issuing Organization:
+                      </span>{" "}
+                      ALX Africa
+                    </p>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Calendar
+                      size={20}
+                      className="text-[#38BDF8] mt-1 flex-shrink-0"
+                    />
+                    <p className="group-hover:text-[#F8FAFC] transition-colors duration-300">
+                      <span className="font-semibold text-[#38BDF8]">
+                        Date Earned:
+                      </span>{" "}
+                      2024
+                    </p>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <BookOpen
+                      size={20}
+                      className="text-[#38BDF8] mt-1 flex-shrink-0"
+                    />
+                    <div className="group-hover:text-[#F8FAFC] transition-colors duration-300">
+                      <p className="font-semibold text-[#38BDF8] mb-2">
+                        Skills Acquired:
+                      </p>
+                      <ul className="space-y-2 ml-4">
+                        <li className="flex items-center gap-2">
+                          <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                          Administrative excellence and office management
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                          Professional communication and client relations
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                          Project coordination and time management
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
+                          Digital tools and workflow optimization
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#38BDF8]/20">
+                    <p className="text-sm italic group-hover:text-[#F8FAFC] transition-colors duration-300">
+                      This comprehensive program equipped me with the essential
+                      skills and knowledge to excel as a virtual assistant,
+                      combining technical proficiency with professional best
+                      practices.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Skills Section */}
       <section id="skills" className="py-24 px-6 relative">
@@ -830,13 +1025,17 @@ const experiences = [
           <div className="grid md:grid-cols-2 gap-8">
             {/* Contact Form */}
             <div className="bg-[#0F172A]/50 backdrop-blur-sm border border-[#38BDF8]/10 rounded-2xl p-8 hover:border-[#38BDF8]/30 transition-all duration-500">
-              <form className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label className="block text-[#CBD5E1] mb-2 text-sm font-semibold">
                     Name
                   </label>
                   <input
                     type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
                     className="w-full bg-[#020617] border border-[#38BDF8]/20 rounded-xl px-4 py-3 text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8] transition-colors duration-300"
                     placeholder="Your name"
                   />
@@ -847,6 +1046,10 @@ const experiences = [
                   </label>
                   <input
                     type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
                     className="w-full bg-[#020617] border border-[#38BDF8]/20 rounded-xl px-4 py-3 text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8] transition-colors duration-300"
                     placeholder="your.email@example.com"
                   />
@@ -857,6 +1060,11 @@ const experiences = [
                   </label>
                   <textarea
                     rows={5}
+                    type="text"
+                    name="message"
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
                     className="w-full bg-[#020617] border border-[#38BDF8]/20 rounded-xl px-4 py-3 text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8] transition-colors duration-300 resize-none"
                     placeholder="Tell me about your project..."
                   />
@@ -880,10 +1088,28 @@ const experiences = [
                   <div>
                     <p className="text-[#CBD5E1] text-sm mb-1">Email</p>
                     <a
-                      href="mailto:binyu@example.com"
+                      href="mailto:binyugillianrenyu@gmail.com"
                       className="text-[#F8FAFC] font-semibold hover:text-[#38BDF8] transition-colors duration-300"
                     >
-                      binyu@example.com
+                      binyugillianrenyu@gmail.com
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-[#0F172A]/50 backdrop-blur-sm border border-[#38BDF8]/10 rounded-2xl p-6 hover:border-[#38BDF8]/30 transition-all duration-500 hover:shadow-lg hover:shadow-[#38BDF8]/10 group">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 bg-[#38BDF8]/10 rounded-xl group-hover:bg-[#38BDF8]/20 transition-colors duration-300">
+                    <PhoneOutgoingIcon className="text-[#38BDF8]" size={24} />
+                  </div>
+                  <div>
+                    <p className="text-[#CBD5E1] text-sm mb-1">Whatsapp</p>
+                    <a
+                      href="https://wa.me/237671026344"
+                      target="_blank"
+                      className="text-[#F8FAFC] font-semibold hover:text-[#38BDF8] transition-colors duration-300"
+                    >
+                      +237 6 71 02 63 44
                     </a>
                   </div>
                 </div>
@@ -930,16 +1156,16 @@ const experiences = [
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left">
               <div className="text-2xl font-bold bg-gradient-to-r from-[#38BDF8] to-[#8B5CF6] bg-clip-text text-transparent mb-2">
-                Binyu
+                Binyu Gillian
               </div>
               <p className="text-[#CBD5E1] text-sm">
-                © 2026 Binyu. All rights reserved.
+                © 2026 Binyu Gillian. All rights reserved.
               </p>
             </div>
 
             <div className="flex items-center gap-4">
               <a
-                href="mailto:binyu@example.com"
+                href="mailto:binyugillianrenyu@gmail.com"
                 className="p-3 bg-[#0F172A]/50 border border-[#38BDF8]/20 rounded-xl hover:border-[#38BDF8]/50 hover:bg-[#38BDF8]/10 transition-all duration-300 hover:scale-110"
                 aria-label="Email"
               >
@@ -1085,6 +1311,13 @@ const experiences = [
 .animate-blob {
   animation: blob 7s ease-in-out infinite;
 }
+   .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
       `}</style>
     </div>
   );
